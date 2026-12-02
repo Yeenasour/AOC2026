@@ -1,0 +1,41 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+
+	"aoc2026/day01"
+)
+
+func main() {
+	if len(os.Args) < 2 {
+		fmt.Println("Usage: go run . <day> <(optional) e>")
+		return
+	}
+
+	day, err := strconv.Atoi(os.Args[1])
+	if err != nil {
+		fmt.Println("Invalid day:", os.Args[1])
+		return
+	}
+
+	option := ""
+	if len(os.Args) == 3 {
+		if os.Args[2] == "e" {
+			option = "e"
+		}
+	}
+
+	solutions := map[int]func(string){
+		1: day01.Run,
+	}
+
+	solution, exists := solutions[day]
+	if !exists {
+		fmt.Println("Solution not found for day:", day)
+		return
+	}
+
+	solution(option)
+}
