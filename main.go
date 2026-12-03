@@ -6,6 +6,7 @@ import (
 	"strconv"
 
 	"aoc2026/day01"
+	"aoc2026/day02"
 )
 
 func main() {
@@ -29,6 +30,7 @@ func main() {
 
 	solutions := map[int]func(string){
 		1: day01.Run,
+		2: day02.Run,
 	}
 
 	solution, exists := solutions[day]
