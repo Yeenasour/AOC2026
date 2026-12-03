@@ -7,6 +7,7 @@ import (
 
 	"aoc2026/day01"
 	"aoc2026/day02"
+	"aoc2026/day03"
 )
 
 func main() {
@@ -31,6 +32,7 @@ func main() {
 	solutions := map[int]func(string){
 		1: day01.Run,
 		2: day02.Run,
+		3: day03.Run,
 	}
 
 	solution, exists := solutions[day]
