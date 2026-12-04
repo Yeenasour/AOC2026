@@ -1,9 +1,8 @@
 package day03
 
 import (
+	"aoc2026/util"
 	"fmt"
-	"os"
-	"strings"
 )
 
 func Min(a int, b int) int {
@@ -14,19 +13,8 @@ func Min(a int, b int) int {
 }
 
 func Run(option string) {
-	var path string
-	if option == "e" {
-		path = "day03/example.txt"
-	} else {
-		path = "day03/input.txt"
-	}
-	data, err := os.ReadFile(path)
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
 
-	lines := strings.Split(strings.TrimSpace(string(data)), "\n")
+	lines := util.ReadLines(option, "day03")
 
 	size := len(lines)
 	var grid []rune

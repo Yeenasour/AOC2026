@@ -1,30 +1,19 @@
 package day01
 
 import (
+	"aoc2026/util"
 	"fmt"
 	"math"
-	"os"
 	"strconv"
-	"strings"
 )
 
 func Run(option string) {
-	var path string
-	if option == "e" {
-		path = "day01/example.txt"
-	} else {
-		path = "day01/input.txt"
-	}
-	data, err := os.ReadFile(path)
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
+
+	lines := util.ReadLines(option, "day01")
 
 	IDMap := make(map[int]int)
 
-	for _, line := range strings.Split(string(data), "\n") {
-		line = strings.TrimSpace(line)
+	for _, line := range lines {
 		id, _ := strconv.Atoi(line)
 		if line == "" {
 			continue

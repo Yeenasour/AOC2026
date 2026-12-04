@@ -1,10 +1,9 @@
 package day02
 
 import (
+	"aoc2026/util"
 	"fmt"
-	"os"
 	"slices"
-	"strings"
 )
 
 type ProgramPair struct {
@@ -22,19 +21,8 @@ var rMap = map[rune]int{
 }
 
 func Run(option string) {
-	var path string
-	if option == "e" {
-		path = "day02/example.txt"
-	} else {
-		path = "day02/input.txt"
-	}
-	data, err := os.ReadFile(path)
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
 
-	input := strings.Split(strings.TrimSpace(string(data)), "\n")
+	input := util.ReadLines(option, "day02")
 
 	programs := make([]ProgramPair, len(input))
 

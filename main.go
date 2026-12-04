@@ -8,6 +8,7 @@ import (
 	"aoc2026/day01"
 	"aoc2026/day02"
 	"aoc2026/day03"
+	"aoc2026/day04"
 )
 
 func main() {
@@ -33,6 +34,7 @@ func main() {
 		1: day01.Run,
 		2: day02.Run,
 		3: day03.Run,
+		4: day04.Run,
 	}
 
 	solution, exists := solutions[day]
