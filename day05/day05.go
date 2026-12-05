@@ -79,26 +79,13 @@ func apply(num int, button string) int {
 	case strings.Contains(button, "-"):
 		num, _ = findReplace(num, button[1], button[4])
 	case strings.Contains(button, "o"):
-		num, _ = decimalToOctal(num)
+		num, _ = strconv.Atoi(strconv.FormatInt(int64(num), 8))
 	case strings.Contains(button, "b"):
 		num /= 10
 	default:
 		num = 10*num + int(button[1]-'0')
 	}
 	return num
-}
-
-func decimalToOctal(n int) (int, error) {
-	if n == 0 {
-		return 0, nil
-	}
-	octal := ""
-	for n > 0 {
-		remainder := n % 8
-		octal = fmt.Sprintf("%d%s", remainder, octal)
-		n = n / 8
-	}
-	return strconv.Atoi(octal)
 }
 
 func findReplace(num int, from byte, to byte) (int, error) {
