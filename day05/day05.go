@@ -43,9 +43,6 @@ func Run(option string) {
 
 	for !queue.empty() {
 		num := queue.pop()
-		if num.val > 9999 {
-			continue
-		}
 		for _, button := range buttons {
 			new := apply(num.val, button)
 			if _, exists := visited[new]; exists {
