@@ -59,8 +59,7 @@ func investigate(candiate string) (int, int) {
 		relXtwo, relYtwo := investigate(data.Y)
 		return (relXone + relXtwo) / 2, (relYone + relYtwo) / 2
 	}
-
-	return 0, 0
+	panic("Invalid Hint" + strconv.Itoa(int(hint.Type)))
 }
 
 func parseHint(input string) (string, Hint) {
